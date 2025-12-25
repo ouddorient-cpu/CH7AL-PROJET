@@ -1,0 +1,92 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 98%; /* Light grey */
+    --foreground: 240 6% 10%; /* Dark Grey */
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 6% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 6% 10%;
+
+    --primary: 45 98% 58%; /* Bright Yellow */
+    --primary-foreground: 240 6% 10%; /* Dark text for yellow button */
+
+    --secondary: 240 5% 90%;
+    --secondary-foreground: 240 6% 10%;
+    
+    --muted: 240 5% 94%;
+    --muted-foreground: 240 5% 45%;
+
+    --accent: 45 98% 58%; /* Bright Yellow for accents */
+    --accent-foreground: 240 6% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 45 98% 58%; /* Bright Yellow for ring */
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 240 6% 10%; /* Dark Grey */
+    --foreground: 240 5% 95%;
+
+    --card: 240 6% 12%;
+    --card-foreground: 240 5% 95%;
+
+    --popover: 240 6% 10%;
+    --popover-foreground: 240 5% 95%;
+
+    --primary: 45 98% 58%; /* Bright Yellow */
+    --primary-foreground: 240 6% 10%;
+
+    --secondary: 240 4% 16%;
+    --secondary-foreground: 240 5% 95%;
+
+    --muted: 240 4% 16%;
+    --muted-foreground: 240 5% 65%;
+
+    --accent: 45 98% 58%; /* Bright Yellow */
+    --accent-foreground: 240 6% 10%;
+
+    --destructive: 0 62.8% 50.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 4% 16%;
+    --input: 240 4% 16%;
+    --ring: 45 98% 58%;
+  }
+}
+
+@layer base {
+  /* Suppression de l'application border-border qui causait une erreur Tailwind */
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  @keyframes scan-line-animation {
+    0% {
+      top: 0;
+      opacity: 0.5;
+    }
+    100% {
+      top: 100%;
+      opacity: 0;
+    }
+  }
+
+  .scan-line {
+    animation: scan-line-animation 2s ease-in-out infinite;
+  }
+}

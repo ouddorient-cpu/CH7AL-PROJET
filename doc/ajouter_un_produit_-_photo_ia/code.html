@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ajouter un produit - Photo IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+            extend: {
+                colors: {
+                "primary": "#f9f506",
+                "background-light": "#f8f8f5",
+                "background-dark": "#23220f",
+                },
+                fontFamily: {
+                "display": ["Spline Sans"]
+                },
+                borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+            },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased overflow-hidden">
+<div class="relative flex h-screen w-full flex-col bg-black group/design-root overflow-hidden">
+<!-- Camera Feed Simulation -->
+<!-- Using a background image to simulate the camera viewport looking at a product on a shelf -->
+<div class="absolute inset-0 z-0">
+<img alt="Camera View" class="w-full h-full object-cover opacity-90" data-alt="Hand holding a grocery product in a supermarket aisle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvelGh-TPxbOezQ4iwe0OAUW00qNT4t46tiZHDLh_EoLh37vgvmVLdUy21Avnqjd54PJ0rbZrWRrVpwiI_O0knHgSW5SSYtTbiWD6eMzzjnQ7jsOn1HHxLfCz5Sa8JuoQXceFspDg9WVS9zaY8hFGiuya38cflh4eFd6aw6IpkOJzhzV65Z28cKXnlDUCstW3DJB4SKoXwdwQq3lDWx3-HdLzV0vOehNUhcHedDQsz3smQil1hadiZV6_gkML3cZIIxk7yel5uDL0"/>
+<!-- Overlay gradient for text readability at top and bottom -->
+<div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60"></div>
+</div>
+<!-- Top App Bar (Transparent Overlay) -->
+<div class="relative z-20 flex items-center justify-between p-6 pt-12">
+<!-- Close Button -->
+<button class="flex size-10 items-center justify-center rounded-full bg-black/20 backdrop-blur-md text-white transition hover:bg-black/40">
+<span class="material-symbols-outlined text-2xl">close</span>
+</button>
+<!-- Flash Toggle -->
+<button class="flex size-10 items-center justify-center rounded-full bg-black/20 backdrop-blur-md text-white transition hover:bg-black/40">
+<span class="material-symbols-outlined text-2xl filled">flash_off</span>
+</button>
+</div>
+<!-- Central Scanner Area (AI Focus) -->
+<div class="flex-1 relative z-10 flex flex-col items-center justify-center pointer-events-none">
+<!-- AI Label Component -->
+<div class="mb-4">
+<div class="flex items-center gap-2 rounded-full bg-black/60 backdrop-blur-md px-4 py-2 border border-white/10 shadow-lg">
+<span class="material-symbols-outlined text-primary text-[20px] animate-pulse">smart_toy</span>
+<p class="text-white text-sm font-medium leading-normal">IA Hanouti : Identification...</p>
+</div>
+</div>
+<!-- Bounding Box / Reticle -->
+<div class="relative size-72">
+<!-- Corners -->
+<div class="absolute top-0 left-0 h-8 w-8 rounded-tl-xl border-t-4 border-l-4 border-primary shadow-[0_0_15px_rgba(249,245,6,0.6)]"></div>
+<div class="absolute top-0 right-0 h-8 w-8 rounded-tr-xl border-t-4 border-r-4 border-primary shadow-[0_0_15px_rgba(249,245,6,0.6)]"></div>
+<div class="absolute bottom-0 left-0 h-8 w-8 rounded-bl-xl border-b-4 border-l-4 border-primary shadow-[0_0_15px_rgba(249,245,6,0.6)]"></div>
+<div class="absolute bottom-0 right-0 h-8 w-8 rounded-br-xl border-b-4 border-r-4 border-primary shadow-[0_0_15px_rgba(249,245,6,0.6)]"></div>
+<!-- Center Plus Marker -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+<span class="material-symbols-outlined text-white/50 text-4xl font-light">add</span>
+</div>
+</div>
+<p class="mt-4 text-white/80 text-sm font-medium drop-shadow-md">Scanner le produit</p>
+</div>
+<!-- Bottom Controls -->
+<div class="relative z-20 flex flex-col items-center justify-end pb-8 px-6 pt-4">
+<!-- Mode Switcher -->
+<div class="flex items-center gap-6 mb-8">
+<button class="text-white/60 text-sm font-semibold tracking-wide uppercase px-2 py-1">Code-barres</button>
+<button class="text-primary text-sm font-bold tracking-wide uppercase bg-white/10 rounded-full px-3 py-1 shadow-sm backdrop-blur-sm">Produit</button>
+<button class="text-white/60 text-sm font-semibold tracking-wide uppercase px-2 py-1">Facture</button>
+</div>
+<!-- Camera Actions -->
+<div class="flex items-center justify-between w-full max-w-sm">
+<!-- Gallery Button -->
+<button class="flex shrink-0 items-center justify-center rounded-full size-12 bg-white/10 backdrop-blur-md text-white border border-white/10 hover:bg-white/20 transition active:scale-95">
+<span class="material-symbols-outlined text-2xl">photo_library</span>
+</button>
+<!-- Shutter Button (Primary Action) -->
+<button class="group flex shrink-0 items-center justify-center rounded-full size-20 border-[4px] border-white bg-transparent p-1 transition-transform active:scale-95 shadow-lg">
+<div class="size-full rounded-full bg-primary shadow-inner transition-all group-hover:scale-90 group-active:scale-95"></div>
+</button>
+<!-- Flip Camera Button -->
+<button class="flex shrink-0 items-center justify-center rounded-full size-12 bg-white/10 backdrop-blur-md text-white border border-white/10 hover:bg-white/20 transition active:scale-95">
+<span class="material-symbols-outlined text-2xl">cameraswitch</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

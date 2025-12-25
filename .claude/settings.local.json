@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(firebase apphosting:backends:list:*)",
+      "Bash(firebase apphosting --help:*)",
+      "Bash(git remote remove:*)",
+      "Bash(git remote add:*)",
+      "Bash(git checkout:*)"
+    ]
+  }
+}

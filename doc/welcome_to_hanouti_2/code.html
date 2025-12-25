@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hanouti - Welcome</title>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f9f506",
+            "background-light": "#f8f8f5",
+            "background-dark": "#23220f",
+            "text-dark": "#181811",
+          },
+          fontFamily: {
+            "display": ["Spline Sans", "Noto Sans", "sans-serif"],
+            "body": ["Spline Sans", "Noto Sans", "sans-serif"],
+          },
+          borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          backgroundImage: {
+            'zellige-pattern': "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23181811' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-text-dark dark:text-white transition-colors duration-200">
+<div class="relative flex min-h-screen w-full flex-col overflow-hidden max-w-md mx-auto shadow-2xl bg-white dark:bg-zinc-900 border-x border-gray-100 dark:border-zinc-800">
+<!-- Background Pattern -->
+<div class="absolute inset-0 pointer-events-none bg-zellige-pattern opacity-100 z-0"></div>
+<!-- Top Navigation / Language Switcher -->
+<header class="relative z-10 flex justify-between items-center p-6 pt-8">
+<!-- Logo Text Small -->
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">storefront</span>
+<span class="font-bold text-lg tracking-tight">Hanouti</span>
+</div>
+<!-- Language Chip -->
+<button class="group flex items-center gap-2 rounded-full bg-background-light dark:bg-zinc-800 px-3 py-1.5 transition-colors hover:bg-gray-100 dark:hover:bg-zinc-700">
+<span class="material-symbols-outlined text-lg">language</span>
+<span class="text-sm font-medium">EN</span>
+<span class="material-symbols-outlined text-sm text-gray-400 group-hover:text-gray-600 transition-colors">expand_more</span>
+</button>
+</header>
+<!-- Main Content Area -->
+<main class="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pb-6">
+<!-- Hero Image Area -->
+<div class="w-full relative mb-8 flex justify-center">
+<!-- Abstract graphical circle element behind image -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-primary/20 blur-3xl dark:bg-primary/10"></div>
+<div class="relative w-full aspect-square max-w-[320px] rounded-[2.5rem] overflow-hidden shadow-sm bg-background-light dark:bg-zinc-800">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover" data-alt="Illustration of happy people shopping at a local Moroccan market with fresh fruits and vegetables" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBcBQWB05L3fmLszoFsPiMlrw96yspFBpx4jmiVpgJ8WLb-gMO94qY3JM1iko76iuopvPNVXCBIm3dWgrNOeUvvcoKq341iKgyiPScSmbr2JpGkT0F-IcKEFb1nLkVhbmyftLcDBeulUIWStM61mQKYSlC8buo2C0Rawt41Cf-ssKw7Rvl_SOaqU9jNFPuluun-IdabjrsqB9_JRBOBEMBxedRH5MDbVO4iHz9l89n4FZ2zYvE7RwGch5r6TAyfz91-g4by_SEnhCE");'>
+</div>
+<!-- Floating Badge -->
+<div class="absolute bottom-4 right-4 bg-white dark:bg-zinc-900 p-3 rounded-2xl shadow-lg flex items-center gap-2 animate-bounce" style="animation-duration: 3s;">
+<div class="bg-green-100 dark:bg-green-900 p-1.5 rounded-full text-green-600 dark:text-green-400">
+<span class="material-symbols-outlined text-lg">savings</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-bold text-gray-400 leading-none">Save up to</span>
+<span class="text-sm font-bold leading-none">20% today</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Text Content -->
+<div class="text-center max-w-xs mx-auto mb-10">
+<h1 class="text-[#181811] dark:text-white tracking-tight text-[32px] font-bold leading-[1.1] mb-4">
+          Marhba bik f'Hanouti
+        </h1>
+<p class="text-gray-600 dark:text-gray-300 text-base font-normal leading-relaxed">
+          Find the best prices in your neighborhood. Join the community to save money together.
+        </p>
+</div>
+<!-- Action Buttons -->
+<div class="w-full flex flex-col gap-3 max-w-[320px]">
+<button class="group relative flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-full h-14 px-6 bg-primary hover:bg-[#e6e205] transition-colors shadow-md shadow-primary/20">
+<span class="absolute right-4 opacity-0 group-hover:opacity-100 group-hover:-translate-x-1 transition-all duration-300 material-symbols-outlined text-[#181811]">arrow_forward</span>
+<span class="truncate text-[#181811] text-lg font-bold tracking-wide group-hover:-translate-x-2 transition-transform duration-300">Create an Account</span>
+</button>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-full h-14 px-6 bg-transparent border-2 border-gray-200 dark:border-zinc-700 hover:border-gray-900 dark:hover:border-white text-[#181811] dark:text-white transition-colors">
+<span class="truncate text-lg font-bold tracking-wide">Log In</span>
+</button>
+</div>
+</main>
+<!-- Footer Terms -->
+<footer class="relative z-10 p-6 text-center">
+<p class="text-xs text-gray-400 dark:text-gray-500">
+            By joining, you agree to our <a class="underline hover:text-gray-600 dark:hover:text-gray-300" href="#">Terms of Service</a> and <a class="underline hover:text-gray-600 dark:hover:text-gray-300" href="#">Privacy Policy</a>.
+        </p>
+</footer>
+</div>
+</body></html>
