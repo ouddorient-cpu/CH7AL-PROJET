@@ -1,6 +1,7 @@
 
 import type { Metadata } from 'next';
 import { Toaster } from "@/components/ui/toaster";
+import { ModeToggle } from "@/components/mode-toggle";
 import './globals.css';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
 import { ThemeProvider } from '@/components/theme-provider';
@@ -33,6 +34,7 @@ export default function RootLayout({
             <FirebaseClientProvider>
                 {children}
             </FirebaseClientProvider>
+            <ModeToggle />
           <Toaster />
         </ThemeProvider>
       </body>

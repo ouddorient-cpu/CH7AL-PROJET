@@ -43,3 +43,35 @@ next-env.d.ts
 # firebase
 firebase-debug.log
 firestore-debug.log
+
+# Personal and OS related files/folders
+/Application Data/
+/AppData/
+/Contacts/
+/CrossDevice/
+/Desktop/
+/Documents/
+/Downloads/
+/Favorites/
+/IntelGraphicsProfiles/
+/Links/
+/Local Sites/
+/Music/
+/NTUSER.DAT*
+/OneDrive/
+/Saved Games/
+/Searches/
+/Videos/
+/Cookies/
+/Local Settings/
+/Menu Démarrer/
+/Mes documents/
+/Modèles/
+/Recent/
+/SendTo/
+/Voisinage d'impression/
+/Voisinage réseau/
+*.log
+*.zip
+*.csv
+*.json # Exclut les fichiers json en dehors des dossiers du projet

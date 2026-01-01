@@ -202,6 +202,7 @@ function HomePageContent() {
                                         <div key={item.id} onClick={() => handleCardClick(item)} className="cursor-pointer">
                                             <div className="bg-card p-3 rounded-lg flex flex-col h-full group border">
                                                 <div className="w-full h-24 bg-muted rounded-md relative overflow-hidden flex-shrink-0">
+                                                    {console.log('Image URL:', item.imageUrl, 'Product Name:', item.productName)}
                                                     {item.imageUrl ? (
                                                         <Image src={item.imageUrl} alt={item.productName || 'Produit'} fill className="object-cover group-hover:scale-105 transition-transform duration-300" sizes="50vw"/>
                                                     ) : (

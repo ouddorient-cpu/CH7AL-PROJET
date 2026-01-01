@@ -1,30 +1,9 @@
 
 'use server';
 
-import {
-    doc,
-    runTransaction,
-    collection,
-    serverTimestamp,
-    increment,
-    getFirestore
-} from 'firebase/firestore';
 import { z } from 'zod';
-import { initializeApp, getApps } from 'firebase/app';
-
-// Configuration Firebase
-const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-};
-
-// Initialiser Firebase une seule fois
-const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
-const db = getFirestore(app);
+import { adminDb } from '@/firebase/admin';
+import { FieldValue } from 'firebase-admin/firestore';
 
 // Schéma de validation pour les données du formulaire
 const PriceSchema = z.object({
@@ -70,22 +49,18 @@ export async function addPrice(
   } = validatedFields.data;
 
   try {
-    await runTransaction(db, async (transaction) => {
-      const productsCollection = collection(db, 'products');
-      const storesCollection = collection(db, 'stores');
-      const pricesCollection = collection(db, 'prices');
-      const usersCollection = collection(db, 'users');
-
+    await adminDb.runTransaction(async (transaction) => {
       // Chercher ou créer par nom
       const productDocId = productName.trim().toLowerCase().replace(/\s+/g, '-');
-      const productRef = doc(productsCollection, productDocId);
+      const productRef = adminDb.collection('products').doc(productDocId);
       const productSnap = await transaction.get(productRef);
-      
 
-      const storeRef = doc(storesCollection, storeName.trim());
+      const storeRef = adminDb.collection('stores').doc(storeName.trim());
       const storeSnap = await transaction.get(storeRef);
-      
-      if (!storeSnap.exists()) {
+      const userRef = adminDb.collection('users').doc(userId);
+      const userSnap = await transaction.get(userRef);
+
+      if (!storeSnap.exists) {
         transaction.set(storeRef, {
           name: storeName.trim(),
           address: address || null,
@@ -93,50 +68,60 @@ export async function addPrice(
           neighborhood: neighborhood || null,
           latitude: latitude || null,
           longitude: longitude || null,
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
+          createdAt: FieldValue.serverTimestamp(),
+          updatedAt: FieldValue.serverTimestamp(),
           addedBy: userId,
         });
       }
-      
+
       const productData: any = {
           name: productName.trim(),
           brand: brand || '',
           category: category || '',
-          updatedAt: serverTimestamp(),
+          updatedAt: FieldValue.serverTimestamp(),
           uploadedBy: userId,
       };
 
-      if (!productSnap.exists()) {
-        productData.createdAt = serverTimestamp();
+      if (!productSnap.exists) {
+        productData.createdAt = FieldValue.serverTimestamp();
         if(imageUrl) productData.imageUrl = imageUrl;
         transaction.set(productRef, productData);
       } else {
-        const updateData: any = { updatedAt: serverTimestamp() };
+        const updateData: any = { updatedAt: FieldValue.serverTimestamp() };
         if (imageUrl && !productSnap.data()?.imageUrl) {
             updateData.imageUrl = imageUrl;
         }
         transaction.update(productRef, updateData);
       }
 
-      const priceRef = doc(pricesCollection);
+      const priceRef = adminDb.collection('prices').doc();
       transaction.set(priceRef, {
         productId: productRef.id,
         storeId: storeRef.id,
         userId: userId,
         price: price,
-        createdAt: serverTimestamp(),
+        createdAt: FieldValue.serverTimestamp(),
         verified: false,
         upvotes: [],
         downvotes: [],
         voteScore: 0,
       });
 
-      const userRef = doc(usersCollection, userId);
-      transaction.update(userRef, {
-        points: increment(10),
-        contributions: increment(1),
-      });
+
+      if (!userSnap.exists) {
+        // Create the user document if it doesn't exist
+        transaction.set(userRef, {
+          points: 10,
+          contributions: 1,
+          createdAt: FieldValue.serverTimestamp(),
+        });
+      } else {
+        // Update existing user document
+        transaction.update(userRef, {
+          points: FieldValue.increment(10),
+          contributions: FieldValue.increment(1),
+        });
+      }
     });
 
     return { status: 'success', message: 'Prix ajouté avec succès !' };
