@@ -17,6 +17,8 @@ import { signOut } from "firebase/auth";
 import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import Link from "next/link";
+import { BadgeDisplay, getCurrentBadge, BadgeGrid } from "@/components/gamification/badge-display";
+import { DailyChallenges } from "@/components/gamification/daily-challenges";
 
 export default function ProfilePage() {
     const auth = useAuth();
@@ -162,23 +164,46 @@ export default function ProfilePage() {
                 <h1 className="text-3xl font-bold">{userProfile?.name || 'Utilisateur'}</h1>
             </div>
 
-            <div className="space-y-2">
-                 <Card className="bg-card/90 backdrop-blur-sm">
-                    <CardContent className="p-4 flex items-center gap-4">
-                        <Trophy className="w-8 h-8 text-primary" />
-                        <div>
+            <div className="space-y-3">
+                {/* Stats Cards */}
+                <div className="grid grid-cols-2 gap-2">
+                    <Card className="bg-card/90 backdrop-blur-sm">
+                        <CardContent className="p-4 text-center">
+                            <Trophy className="w-6 h-6 text-primary mx-auto mb-1" />
                             <p className="font-bold text-2xl">{userProfile?.points || 0}</p>
-                            <p className="text-sm text-muted-foreground">Points Cumulés</p>
+                            <p className="text-xs text-muted-foreground">Points</p>
+                        </CardContent>
+                    </Card>
+                    <Card className="bg-card/90 backdrop-blur-sm">
+                        <CardContent className="p-4 text-center">
+                            <BarChart3 className="w-6 h-6 text-primary mx-auto mb-1" />
+                            <p className="font-bold text-2xl">{userProfile?.contributions || 0}</p>
+                            <p className="text-xs text-muted-foreground">Prix Partagés</p>
+                        </CardContent>
+                    </Card>
+                </div>
+
+                {/* Badge actuel */}
+                <Card className="bg-card/90 backdrop-blur-sm">
+                    <CardContent className="p-4">
+                        <h3 className="text-sm font-semibold mb-3 text-center">Ton Badge Actuel</h3>
+                        <div className="flex justify-center">
+                            <BadgeDisplay
+                                type={getCurrentBadge(userProfile?.points || 0)}
+                                earned={true}
+                                size="lg"
+                                showLabel={true}
+                                animated={true}
+                            />
                         </div>
                     </CardContent>
                 </Card>
-                 <Card className="bg-card/90 backdrop-blur-sm">
-                    <CardContent className="p-4 flex items-center gap-4">
-                        <BarChart3 className="w-8 h-8 text-primary" />
-                        <div>
-                            <p className="font-bold text-2xl">{userProfile?.contributions || 0}</p>
-                            <p className="text-sm text-muted-foreground">Contributions</p>
-                        </div>
+
+                {/* Tous les badges */}
+                <Card className="bg-card/90 backdrop-blur-sm">
+                    <CardContent className="p-4">
+                        <h3 className="text-sm font-semibold mb-3">Collection de Badges</h3>
+                        <BadgeGrid userPoints={userProfile?.points || 0} />
                     </CardContent>
                 </Card>
             </div>
