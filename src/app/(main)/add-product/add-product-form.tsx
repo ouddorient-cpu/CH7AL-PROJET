@@ -158,7 +158,11 @@ export function AddProductForm() {
 
     const [isCameraOpen, setIsCameraOpen] = useState(false);
     const [isIdentifying, setIsIdentifying] = useState(false);
-    
+    const [isLocating, setIsLocating] = useState(false);
+    const [latitude, setLatitude] = useState<number | null>(null);
+    const [longitude, setLongitude] = useState<number | null>(null);
+    const [address, setAddress] = useState('');
+
     useEffect(() => {
         const nameParam = searchParams.get('name');
         const photoParam = searchParams.get('photoDataUri');
@@ -274,6 +278,9 @@ export function AddProductForm() {
                     price: parsedPrice,
                     storeName,
                     imageUrl,
+                    latitude,
+                    longitude,
+                    address: address || undefined,
                 };
                 const result = await addPrice(priceData);
                 
@@ -414,6 +421,33 @@ export function AddProductForm() {
                         <Label htmlFor="storeName">Lieu (Hanout)</Label>
                         <Input id="storeName" name="storeName" placeholder="ex: Epicerie Al Amal" value={storeName} onChange={e => setStoreName(e.target.value)} required />
                         {formErrors.storeName && <p className="text-sm font-medium text-destructive">{formErrors.storeName}</p>}
+                    </div>
+                    <div className="space-y-2">
+                        <Label>Localisation GPS (optionnel)</Label>
+                        {address && (
+                            <div className="p-3 bg-muted rounded-md text-sm">
+                                {address}
+                            </div>
+                        )}
+                        <Button
+                            type="button"
+                            onClick={handleGetLocation}
+                            variant="outline"
+                            className="w-full"
+                            disabled={isLocating}
+                        >
+                            {isLocating ? (
+                                <>
+                                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                    Localisation en cours...
+                                </>
+                            ) : (
+                                <>
+                                    <MapPin className="mr-2 h-4 w-4" />
+                                    Obtenir ma position
+                                </>
+                            )}
+                        </Button>
                     </div>
                     <Button type="button" onClick={() => setIsCameraOpen(true)} size="lg" className="w-full h-auto py-4 flex-col gap-2">
                         <Camera className="h-6 w-6" />

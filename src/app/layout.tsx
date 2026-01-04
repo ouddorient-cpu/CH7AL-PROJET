@@ -5,6 +5,7 @@ import { ModeToggle } from "@/components/mode-toggle";
 import './globals.css';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
 import { ThemeProvider } from '@/components/theme-provider';
+import { AppIntro } from '@/components/app-intro';
 
 export const metadata: Metadata = {
   title: 'Ch7al',
@@ -32,7 +33,9 @@ export default function RootLayout({
           disableTransitionOnChange
         >
             <FirebaseClientProvider>
-                {children}
+                <AppIntro>
+                    {children}
+                </AppIntro>
             </FirebaseClientProvider>
             <ModeToggle />
           <Toaster />

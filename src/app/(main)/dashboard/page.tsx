@@ -24,6 +24,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import { HeroSection } from '@/components/dashboard/hero-section';
 
 
 // Define the shape of your detailed contribution
@@ -150,10 +151,8 @@ function HomePageContent() {
     return (
         <div className="flex-1">
             <div className="container mx-auto px-4 py-6">
-                <div className="text-center mb-6">
-                    <h1 className="text-3xl font-bold"><HomeClient /></h1>
-                    <p className="text-muted-foreground">Qu'allez-vous faire aujourd'hui ?</p>
-                </div>
+                {/* Hero Section */}
+                <HeroSection />
 
                 <div className="flex flex-col md:flex-row gap-8">
                     {/* Desktop Sidebar */}
